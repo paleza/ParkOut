@@ -6,3 +6,5 @@ enum class Direction {
     Left,
     Right
 };
+
+Position directionDelta(Direction);
