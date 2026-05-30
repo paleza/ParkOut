@@ -13,6 +13,8 @@ add_executable(ParkOut
         src/engine/Level.cpp
         src/engine/Passenger.cpp
         src/engine/Move.cpp
+        src/engine/Direction.cpp
+        src/engine/GameState.cpp
 )
 
 target_include_directories(ParkOut PRIVATE

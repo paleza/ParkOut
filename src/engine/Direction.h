@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Position.h"
+
 enum class Direction {
     Up,
     Down,
