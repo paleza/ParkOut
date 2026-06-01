@@ -13,18 +13,10 @@ int Board::getCols() const {
     return cols;
 }
 
-void Board::addBus(const Bus& bus) {
-    buses.push_back(bus);
-}
+bool Board::isInside(Position position) const {
 
-void Board::addPlatform(const Platform& platform) {
-    platforms.push_back(platform);
-}
-
-const std::vector<Bus>& Board::getBuses() const {
-    return buses;
-}
-
-const std::vector<Platform>& Board::getPlatforms() const {
-    return platforms;
+    return position.row >= 0 &&
+           position.row < rows &&
+           position.col >= 0 &&
+           position.col < cols;
 }

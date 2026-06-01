@@ -12,9 +12,21 @@ add_executable(ParkOut
         src/app/main.cpp
         src/engine/Level.cpp
         src/engine/Passenger.cpp
+        src/logic/MoveValidator.cpp
+        src/logic/ScoreCalculator.cpp
+        src/logic/DifficultyAnalyzer.cpp
         src/engine/Move.cpp
         src/engine/Direction.cpp
         src/engine/GameState.cpp
+        src/logic/MoveValidator.cpp
+        src/logic/MoveValidator.h
+        src/logic/ScoreCalculator.cpp
+        src/logic/ScoreCalculator.h
+        src/logic/DifficultyAnalyzer.cpp
+        src/logic/DifficultyAnalyzer.h
+        src/engine/BusColor.cpp
+        src/engine/DirectionUtils.cpp
+        src/engine/DirectionUtils.h
 )
 
 target_include_directories(ParkOut PRIVATE
