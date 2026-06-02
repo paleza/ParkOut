@@ -37,9 +37,28 @@ public:
 
     const std::vector<Passenger>& getWaitingPassengers() const;
 
-    void addPassenger(const Passenger& passenger);
+    void addPassenger(
+        const Passenger& passenger
+    );
 
-    std::vector<Passenger> getPassengersOfColor(BusColor color) const;
+    std::vector<Passenger> getPassengersOfColor(
+        BusColor color
+    ) const;
 
-    Platform withOccupied(bool occupied) const;
+    int countPassengersOfColor(
+        BusColor color
+    ) const;
+
+    int countPassengers() const;
+
+    bool hasPassengers() const;
+
+    int removePassengersOfColor(
+        BusColor color,
+        int amount
+    );
+
+    Platform withOccupied(
+        bool occupied
+    ) const;
 };

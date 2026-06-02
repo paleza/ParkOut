@@ -13,44 +13,56 @@ GameState::GameState(
       platforms(platforms),
       moveHistory(moveHistory),
       moveCount(moveCount),
-      undoCount(undoCount) {
+      undoCount(undoCount)
+{
 }
 
-const Board& GameState::getBoard() const {
+const Board& GameState::getBoard() const
+{
     return board;
 }
 
-const std::vector<Bus>& GameState::getBuses() const {
+const std::vector<Bus>& GameState::getBuses() const
+{
     return buses;
 }
 
-const std::vector<Platform>& GameState::getPlatforms() const {
+const std::vector<Platform>& GameState::getPlatforms() const
+{
     return platforms;
 }
 
-const std::vector<Move>& GameState::getMoveHistory() const {
+const std::vector<Move>& GameState::getMoveHistory() const
+{
     return moveHistory;
 }
 
-int GameState::getMoveCount() const {
+int GameState::getMoveCount() const
+{
     return moveCount;
 }
 
-int GameState::getUndoCount() const {
+int GameState::getUndoCount() const
+{
     return undoCount;
 }
 
-bool GameState::isCellOccupied(Position position) const {
-
-    for (const Bus& bus : buses) {
-
-        if (bus.isDeparted()) {
+bool GameState::isCellOccupied(
+    Position position
+) const
+{
+    for (const Bus& bus : buses)
+    {
+        if (bus.isDeparted())
+        {
             continue;
         }
 
-        for (const Position& cell : bus.occupiedCells()) {
-
-            if (cell == position) {
+        for (const Position& cell :
+             bus.occupiedCells())
+        {
+            if (cell == position)
+            {
                 return true;
             }
         }
@@ -59,11 +71,12 @@ bool GameState::isCellOccupied(Position position) const {
     return false;
 }
 
-bool GameState::isVictory() const {
-
-    for (const Bus& bus : buses) {
-
-        if (!bus.isDeparted()) {
+bool GameState::isVictory() const
+{
+    for (const Bus& bus : buses)
+    {
+        if (!bus.isDeparted())
+        {
             return false;
         }
     }
@@ -71,11 +84,15 @@ bool GameState::isVictory() const {
     return true;
 }
 
-std::optional<Bus> GameState::findBusById(int busId) const {
-
-    for (const Bus& bus : buses) {
-
-        if (bus.getId() == busId) {
+std::optional<Bus>
+GameState::findBusById(
+    int busId
+) const
+{
+    for (const Bus& bus : buses)
+    {
+        if (bus.getId() == busId)
+        {
             return bus;
         }
     }
@@ -83,11 +100,16 @@ std::optional<Bus> GameState::findBusById(int busId) const {
     return std::nullopt;
 }
 
-std::optional<Platform> GameState::findPlatformById(int platformId) const {
-
-    for (const Platform& platform : platforms) {
-
-        if (platform.getId() == platformId) {
+std::optional<Platform>
+GameState::findPlatformById(
+    int platformId
+) const
+{
+    for (const Platform& platform :
+         platforms)
+    {
+        if (platform.getId() == platformId)
+        {
             return platform;
         }
     }
@@ -99,16 +121,15 @@ GameState GameState::applyMove(
     const Move& move
 ) const
 {
-    std::vector<Bus> updatedBuses = buses;
+    std::vector<Bus> updatedBuses =
+        buses;
 
     for (Bus& bus : updatedBuses)
     {
         if (bus.getId() == move.getBusId())
         {
             bus =
-                bus.withPosition(
-                    move.getToPosition()
-                );
+                bus.withDeparted(true);
 
             break;
         }
@@ -117,7 +138,9 @@ GameState GameState::applyMove(
     std::vector<Move> updatedHistory =
         moveHistory;
 
-    updatedHistory.push_back(move);
+    updatedHistory.push_back(
+        move
+    );
 
     return GameState(
         board,
@@ -148,9 +171,10 @@ GameState GameState::applyUndo() const
             lastMove.getBusId())
         {
             bus =
-                bus.withPosition(
-                    lastMove.getFromPosition()
-                );
+                bus.withDeparted(false)
+                   .withPosition(
+                        lastMove.getFromPosition()
+                   );
 
             break;
         }
@@ -165,7 +189,9 @@ GameState GameState::applyUndo() const
         board,
         updatedBuses,
         platforms,
-        moveCount,
+        moveCount > 0
+            ? moveCount - 1
+            : 0,
         undoCount + 1,
         updatedHistory
     );

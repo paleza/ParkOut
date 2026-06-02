@@ -9,40 +9,33 @@ int ScoreCalculator::calculateScore(
     int undoCount
 )
 {
-    const int baseScore = 1000;
-
-    const int movePenalty = 10;
-
-    const int timePenalty = 1;
-
-    const int undoPenalty = 5;
-
-    const int perfectBonus = 100;
-
     int score =
-        baseScore
-        - (moves * movePenalty)
-        - (elapsedSeconds * timePenalty)
-        - (undoCount * undoPenalty);
+        BASE_SCORE
+        - (moves * MOVE_PENALTY)
+        - (elapsedSeconds * TIME_PENALTY)
+        - (undoCount * UNDO_PENALTY);
 
     if (moves == minimumMoves)
     {
-        score += perfectBonus;
+        score += MIN_MOVES_BONUS;
     }
 
-    return std::max(0, score);
+    return std::max(
+        0,
+        score
+    );
 }
 
 std::string ScoreCalculator::getRating(
     int score
 )
 {
-    if (score >= 950)
+    if (score >= 1100)
     {
         return "S";
     }
 
-    if (score >= 850)
+    if (score >= 900)
     {
         return "A";
     }

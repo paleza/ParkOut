@@ -12,10 +12,12 @@ private:
     int platformId;
 
 public:
-    Move(int busId,
-         Position fromPosition,
-         Position toPosition,
-         int platformId);
+    Move(
+        int busId,
+        Position fromPosition,
+        Position toPosition,
+        int platformId
+    );
 
     int getBusId() const;
 

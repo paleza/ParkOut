@@ -52,7 +52,9 @@ public:
 
     std::optional<Platform> findPlatformById(int platformId) const;
 
-    GameState applyMove(const Move& move) const;
+    GameState applyMove(
+        const Move& move
+    ) const;
 
     GameState applyUndo() const;
 };

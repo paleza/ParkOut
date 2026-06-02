@@ -1,15 +1,14 @@
 #pragma once
 
-#include <vector>
 #include <optional>
+#include <vector>
 
 #include "../engine/GameState.h"
 
 namespace MoveValidator {
 
     bool isPlatformCompatible(
-        const Platform& platform,
-        const Bus& bus
+        const Platform& platform
     );
 
     std::optional<Position> getValidMoveDestination(

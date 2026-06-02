@@ -1,20 +1,10 @@
 #include "MoveValidator.h"
 
 bool MoveValidator::isPlatformCompatible(
-    const Platform& platform,
-    const Bus& bus
+    const Platform& platform
 )
 {
-    if (platform.isOccupied()) {
-        return false;
-    }
-
-    auto passengers =
-        platform.getPassengersOfColor(
-            bus.getColor()
-        );
-
-    return !passengers.empty();
+    return !platform.isOccupied();
 }
 
 std::optional<Position>
@@ -26,15 +16,21 @@ MoveValidator::getValidMoveDestination(
     auto busOpt =
         state.findBusById(busId);
 
-    if (!busOpt.has_value()) {
+    if (!busOpt.has_value())
+    {
         return std::nullopt;
     }
 
-    Bus bus = busOpt.value();
+    Bus bus =
+        busOpt.value();
 
-    if (bus.isDeparted()) {
+    if (bus.isDeparted())
+    {
         return std::nullopt;
     }
+
+    Position front =
+        bus.occupiedCells().back();
 
     Position delta =
         directionDelta(
@@ -42,11 +38,12 @@ MoveValidator::getValidMoveDestination(
         );
 
     Position current =
-        bus.getPosition();
+        front;
 
     while (true)
     {
-        current = current + delta;
+        current =
+            current + delta;
 
         if (!state.getBoard().isInside(current))
         {
@@ -63,9 +60,7 @@ MoveValidator::getValidMoveDestination(
         {
             if (platform.getPosition() == current)
             {
-                if (isPlatformCompatible(
-                        platform,
-                        bus))
+                if (isPlatformCompatible(platform))
                 {
                     return current;
                 }
@@ -84,7 +79,8 @@ MoveValidator::getMovableBuses(
     for (const Bus& bus :
          state.getBuses())
     {
-        if (bus.isDeparted()) {
+        if (bus.isDeparted())
+        {
             continue;
         }
 
@@ -109,7 +105,8 @@ bool MoveValidator::isDeadlock(
     const GameState& state
 )
 {
-    if (state.isVictory()) {
+    if (state.isVictory())
+    {
         return false;
     }
 
