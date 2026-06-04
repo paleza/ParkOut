@@ -10,7 +10,7 @@ Page {
         spacing: 20
 
         Label {
-            text: "LEVEL SELECT SCREEN"
+            text: "SETTINGS SCREEN"
         }
 
         Button {
