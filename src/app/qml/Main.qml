@@ -9,7 +9,12 @@ ApplicationWindow {
 
     title: "ParkOut"
 
-    MainMenuScreen {
+    StackView {
+        id: stackView
         anchors.fill: parent
+
+        initialItem: MainMenuScreen {
+            stackView: stackView
+        }
     }
 }
