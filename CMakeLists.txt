@@ -5,6 +5,15 @@ project(ParkOut)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+set(CMAKE_PREFIX_PATH "/Users/thiagorodrigues/Qt/6.11.1/macos")
+
+find_package(Qt6 REQUIRED COMPONENTS
+    Core
+    Gui
+    Qml
+    Quick
+)
+
 # =========================
 # MOTOR DO JOGO
 # =========================
@@ -38,6 +47,13 @@ target_include_directories(ParkOut PRIVATE
         src/engine
         src/logic
         src/controller
+)
+
+target_link_libraries(ParkOut PRIVATE
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Qml
+        Qt6::Quick
 )
 
 # =========================

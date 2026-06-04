@@ -1,9 +1,18 @@
-#include <iostream>
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
 
-int main()
+int main(int argc, char *argv[])
 {
-    std::cout
-        << "ParkOut Engine Ready\n";
+    QGuiApplication app(argc, argv);
 
-    return 0;
+    QQmlApplicationEngine engine;
+
+    engine.load(QUrl::fromLocalFile(
+        "/Users/thiagorodrigues/CLionProjects/ParkOut/src/app/qml/Main.qml"
+        ));
+
+    if (engine.rootObjects().isEmpty())
+        return -1;
+
+    return app.exec();
 }
