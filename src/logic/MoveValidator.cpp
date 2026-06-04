@@ -14,7 +14,9 @@ MoveValidator::getValidMoveDestination(
 )
 {
     auto busOpt =
-        state.findBusById(busId);
+        state.findBusById(
+            busId
+        );
 
     if (!busOpt.has_value())
     {
@@ -25,6 +27,15 @@ MoveValidator::getValidMoveDestination(
         busOpt.value();
 
     if (bus.isDeparted())
+    {
+        return std::nullopt;
+    }
+
+    if (
+        state.isBusOnPlatform(
+            bus.getId()
+        )
+    )
     {
         return std::nullopt;
     }
@@ -45,22 +56,39 @@ MoveValidator::getValidMoveDestination(
         current =
             current + delta;
 
-        if (!state.getBoard().isInside(current))
+        if (
+            !state.getBoard()
+                .isInside(current)
+        )
         {
             return std::nullopt;
         }
 
-        if (state.isCellOccupied(current))
+        if (
+            state.isCellOccupied(
+                current
+            )
+        )
         {
             return std::nullopt;
         }
 
-        for (const Platform& platform :
-             state.getPlatforms())
+        for (
+            const Platform& platform :
+            state.getPlatforms()
+        )
         {
-            if (platform.getPosition() == current)
+            if (
+                platform.getPosition()
+                ==
+                current
+            )
             {
-                if (isPlatformCompatible(platform))
+                if (
+                    isPlatformCompatible(
+                        platform
+                    )
+                )
                 {
                     return current;
                 }
@@ -76,10 +104,14 @@ MoveValidator::getMovableBuses(
 {
     std::vector<int> movable;
 
-    for (const Bus& bus :
-         state.getBuses())
+    for (
+        const Bus& bus :
+        state.getBuses()
+    )
     {
-        if (bus.isDeparted())
+        if (
+            bus.isDeparted()
+        )
         {
             continue;
         }
@@ -90,7 +122,9 @@ MoveValidator::getMovableBuses(
                 bus.getId()
             );
 
-        if (destination.has_value())
+        if (
+            destination.has_value()
+        )
         {
             movable.push_back(
                 bus.getId()
@@ -105,13 +139,17 @@ bool MoveValidator::isDeadlock(
     const GameState& state
 )
 {
-    if (state.isVictory())
+    if (
+        state.isVictory()
+    )
     {
         return false;
     }
 
     auto movable =
-        getMovableBuses(state);
+        getMovableBuses(
+            state
+        );
 
     return movable.empty();
 }

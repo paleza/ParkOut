@@ -5,9 +5,11 @@
 GameController::GameController(
     const Level& level
 )
-    : currentState(
-        level.createInitialState()
-      ) {
+    : level(level),
+      currentState(
+          level.createInitialState()
+      )
+{
 }
 
 const GameState&
@@ -58,9 +60,11 @@ bool GameController::moveBus(
 
 bool GameController::undo()
 {
-    if (currentState
-            .getMoveHistory()
-            .empty())
+    if (
+        currentState
+            .getUndoHistory()
+            .empty()
+    )
     {
         return false;
     }
@@ -69,6 +73,12 @@ bool GameController::undo()
         currentState.applyUndo();
 
     return true;
+}
+
+void GameController::restart()
+{
+    currentState =
+        level.createInitialState();
 }
 
 bool GameController::isVictory() const

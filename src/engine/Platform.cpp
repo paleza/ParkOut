@@ -4,12 +4,14 @@ Platform::Platform(
     int id,
     Position position,
     Direction facing,
-    bool occupied
+    bool occupied,
+    int occupyingBusId
 )
     : id(id),
       position(position),
       facing(facing),
-      occupied(occupied)
+      occupied(occupied),
+      occupyingBusId(occupyingBusId)
 {
 }
 
@@ -33,102 +35,9 @@ bool Platform::isOccupied() const
     return occupied;
 }
 
-const std::vector<Passenger>&
-Platform::getWaitingPassengers() const
+int Platform::getOccupyingBusId() const
 {
-    return waitingPassengers;
-}
-
-void Platform::addPassenger(
-    const Passenger& passenger
-)
-{
-    waitingPassengers.push_back(
-        passenger
-    );
-}
-
-std::vector<Passenger>
-Platform::getPassengersOfColor(
-    BusColor color
-) const
-{
-    std::vector<Passenger> result;
-
-    for (const Passenger& passenger :
-         waitingPassengers)
-    {
-        if (passenger.getColor() == color)
-        {
-            result.push_back(
-                passenger
-            );
-        }
-    }
-
-    return result;
-}
-
-int Platform::countPassengersOfColor(
-    BusColor color
-) const
-{
-    int count = 0;
-
-    for (const Passenger& passenger :
-         waitingPassengers)
-    {
-        if (passenger.getColor() == color)
-        {
-            count++;
-        }
-    }
-
-    return count;
-}
-
-int Platform::countPassengers() const
-{
-    return static_cast<int>(
-        waitingPassengers.size()
-    );
-}
-
-bool Platform::hasPassengers() const
-{
-    return !waitingPassengers.empty();
-}
-
-int Platform::removePassengersOfColor(
-    BusColor color,
-    int amount
-)
-{
-    int removed = 0;
-
-    auto it = waitingPassengers.begin();
-
-    while (
-        it != waitingPassengers.end() &&
-        removed < amount
-    )
-    {
-        if (it->getColor() == color)
-        {
-            it =
-                waitingPassengers.erase(
-                    it
-                );
-
-            removed++;
-        }
-        else
-        {
-            ++it;
-        }
-    }
-
-    return removed;
+    return occupyingBusId;
 }
 
 Platform Platform::withOccupied(
@@ -138,6 +47,20 @@ Platform Platform::withOccupied(
     Platform copy = *this;
 
     copy.occupied = occupied;
+
+    return copy;
+}
+
+Platform Platform::withOccupyingBus(
+    int busId
+) const
+{
+    Platform copy = *this;
+
+    copy.occupyingBusId = busId;
+
+    copy.occupied =
+        (busId != -1);
 
     return copy;
 }

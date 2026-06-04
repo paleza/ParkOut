@@ -1,28 +1,54 @@
 #include <iostream>
 
-void runBusTests();
-void runMoveValidatorTests();
-void runGameStateTests();
-void runScoreCalculatorTests();
-void runCollisionTests();
-void runMoveValidatorBlockedTests();
-void runPlatformTests();
 
+void runGameplayTest01();
+void runGameplayTest02();
+void runGameplayTest03();
+void runGameplayTest04();
+void runGameplayTest05();
+void runGameplayTest06();
+void runGameplayTest07();
+void runGameplayTest08();
+void runGameplayTest09();
 int main()
 {
-    runBusTests();
 
-    runCollisionTests();
+    runGameplayTest01();
 
-    runMoveValidatorBlockedTests();
+    std::cout << "\n\n";
 
-    runMoveValidatorTests();
+    runGameplayTest02();
 
-    runGameStateTests();
+    std::cout << "\n\n";
 
-    runScoreCalculatorTests();
+    runGameplayTest03();
 
-    runPlatformTests();
+    std::cout << "\n\n";
+
+    runGameplayTest04();
+
+    std::cout << "\n\n";
+
+    runGameplayTest05();
+
+    std::cout << "\n\n";
+
+    runGameplayTest06();
+
+    std::cout << "\n\n";
+
+    runGameplayTest07();
+
+    std::cout << "\n\n";
+
+    runGameplayTest08();
+
+    std::cout << "\n\n";
+
+    runGameplayTest09();
+
+
+
 
     std::cout
         << "All tests passed\n";

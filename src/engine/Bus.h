@@ -6,8 +6,10 @@
 #include "Direction.h"
 #include "BusColor.h"
 
-class Bus {
+class Bus
+{
 private:
+
     int id;
 
     Position position;
@@ -22,9 +24,12 @@ private:
 
     bool departed;
 
+    bool parkedAtPlatform;
+
     int passengersOnBoard;
 
 public:
+
     Bus(
         int id,
         Position position,
@@ -33,6 +38,7 @@ public:
         int capacity,
         int size,
         bool departed = false,
+        bool parkedAtPlatform = false,
         int passengersOnBoard = 0
     );
 
@@ -50,13 +56,32 @@ public:
 
     bool isDeparted() const;
 
+    bool isParkedAtPlatform() const;
+
     int getPassengersOnBoard() const;
 
-    Bus withPosition(Position newPosition) const;
+    int freeSeats() const;
 
-    Bus withDeparted(bool newDeparted) const;
+    bool hasFreeSeats() const;
 
-    Bus withPassengersOnBoard(int passengers) const;
+    bool isFull() const;
 
-    std::vector<Position> occupiedCells() const;
+    Bus withPosition(
+        Position newPosition
+    ) const;
+
+    Bus withDeparted(
+        bool newDeparted
+    ) const;
+
+    Bus withParkedAtPlatform(
+        bool parked
+    ) const;
+
+    Bus withPassengersOnBoard(
+        int passengers
+    ) const;
+
+    std::vector<Position>
+    occupiedCells() const;
 };

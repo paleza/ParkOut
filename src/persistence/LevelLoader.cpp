@@ -8,6 +8,7 @@
 #include "../engine/BusColor.h"
 #include "../engine/DirectionUtils.h"
 #include "../engine/Passenger.h"
+#include "../engine/PassengerQueue.h"
 
 std::optional<Level>
 LevelLoader::loadLevel(
@@ -18,7 +19,11 @@ LevelLoader::loadLevel(
         QString::fromStdString(path)
     );
 
-    if(!file.open(QIODevice::ReadOnly))
+    if (
+        !file.open(
+            QIODevice::ReadOnly
+        )
+    )
     {
         return std::nullopt;
     }
@@ -27,7 +32,9 @@ LevelLoader::loadLevel(
         file.readAll();
 
     QJsonDocument document =
-        QJsonDocument::fromJson(data);
+        QJsonDocument::fromJson(
+            data
+        );
 
     QJsonObject root =
         document.object();
@@ -38,15 +45,18 @@ LevelLoader::loadLevel(
         root["id"].toInt();
 
     info.name =
-        root["name"].toString()
+        root["name"]
+            .toString()
             .toStdString();
 
     info.difficulty =
-        root["difficulty"].toString()
+        root["difficulty"]
+            .toString()
             .toStdString();
 
     info.minMoves =
-        root["minMoves"].toInt();
+        root["minMoves"]
+            .toInt();
 
     Board board(
         root["rows"].toInt(),
@@ -55,13 +65,25 @@ LevelLoader::loadLevel(
 
     std::vector<Bus> buses;
 
+    int totalCapacity = 0;
+
     QJsonArray busesArray =
         root["buses"].toArray();
 
-    for(const auto& busValue : busesArray)
+    for (
+        const auto& busValue :
+        busesArray
+    )
     {
         QJsonObject busObj =
             busValue.toObject();
+
+        int capacity =
+            busObj["capacity"]
+                .toInt();
+
+        totalCapacity +=
+            capacity;
 
         buses.emplace_back(
             busObj["id"].toInt(),
@@ -79,27 +101,38 @@ LevelLoader::loadLevel(
                     .toString()
                     .toStdString()
             ),
-            busObj["capacity"].toInt(),
-            busObj["size"].toInt()
+            capacity,
+            busObj["size"]
+                .toInt()
         );
     }
 
     std::vector<Platform> platforms;
 
-    QJsonArray platformsArray =
-        root["platforms"].toArray();
+    PassengerQueue queue;
 
-    for(const auto& platformValue :
-        platformsArray)
+    int passengerId = 1;
+
+    QJsonArray platformsArray =
+        root["platforms"]
+            .toArray();
+
+    for (
+        const auto& platformValue :
+        platformsArray
+    )
     {
         QJsonObject platformObj =
             platformValue.toObject();
 
         Platform platform(
-            platformObj["id"].toInt(),
+            platformObj["id"]
+                .toInt(),
             Position{
-                platformObj["row"].toInt(),
-                platformObj["col"].toInt()
+                platformObj["row"]
+                    .toInt(),
+                platformObj["col"]
+                    .toInt()
             },
             stringToDirection(
                 platformObj["facing"]
@@ -108,15 +141,54 @@ LevelLoader::loadLevel(
             )
         );
 
+        if (
+            platformObj.contains(
+                "passengers"
+            )
+        )
+        {
+            QJsonArray passengers =
+                platformObj["passengers"]
+                    .toArray();
+
+            for (
+                const auto& p :
+                passengers
+            )
+            {
+                queue.addPassenger(
+                    Passenger(
+                        passengerId++,
+                        stringToBusColor(
+                            p.toString()
+                             .toStdString()
+                        )
+                    )
+                );
+            }
+        }
+
+        platforms.push_back(
+            platform
+        );
+    }
+
+    if (
+        root.contains(
+            "passengerQueue"
+        )
+    )
+    {
         QJsonArray passengers =
-            platformObj["passengers"]
+            root["passengerQueue"]
                 .toArray();
 
-        int passengerId = 1;
-
-        for(const auto& p : passengers)
+        for (
+            const auto& p :
+            passengers
+        )
         {
-            platform.addPassenger(
+            queue.addPassenger(
                 Passenger(
                     passengerId++,
                     stringToBusColor(
@@ -126,14 +198,21 @@ LevelLoader::loadLevel(
                 )
             );
         }
+    }
 
-        platforms.push_back(platform);
+    if (
+        queue.countPassengers()
+        != totalCapacity
+    )
+    {
+        return std::nullopt;
     }
 
     return Level(
         info,
         board,
         buses,
-        platforms
+        platforms,
+        queue
     );
 }

@@ -4,37 +4,57 @@ GameState::GameState(
     const Board& board,
     const std::vector<Bus>& buses,
     const std::vector<Platform>& platforms,
+    const PassengerQueue& passengerQueue,
     int moveCount,
     int undoCount,
-    const std::vector<Move>& moveHistory
+    const std::vector<Move>& moveHistory,
+    const std::vector<GameState>& undoHistory
 )
     : board(board),
       buses(buses),
       platforms(platforms),
+      passengerQueue(passengerQueue),
       moveHistory(moveHistory),
+      undoHistory(undoHistory),
       moveCount(moveCount),
       undoCount(undoCount)
 {
 }
 
-const Board& GameState::getBoard() const
+const Board&
+GameState::getBoard() const
 {
     return board;
 }
 
-const std::vector<Bus>& GameState::getBuses() const
+const std::vector<Bus>&
+GameState::getBuses() const
 {
     return buses;
 }
 
-const std::vector<Platform>& GameState::getPlatforms() const
+const std::vector<Platform>&
+GameState::getPlatforms() const
 {
     return platforms;
 }
 
-const std::vector<Move>& GameState::getMoveHistory() const
+const PassengerQueue&
+GameState::getPassengerQueue() const
+{
+    return passengerQueue;
+}
+
+const std::vector<Move>&
+GameState::getMoveHistory() const
 {
     return moveHistory;
+}
+
+const std::vector<GameState>&
+GameState::getUndoHistory() const
+{
+    return undoHistory;
 }
 
 int GameState::getMoveCount() const
@@ -84,6 +104,34 @@ bool GameState::isVictory() const
     return true;
 }
 
+bool GameState::isBusAtPlatform(
+    int busId
+) const
+{
+    return isBusOnPlatform(
+        busId
+    );
+}
+
+bool GameState::isBusOnPlatform(
+    int busId
+) const
+{
+    for (const Platform& platform :
+         platforms)
+    {
+        if (
+            platform.getOccupyingBusId()
+            == busId
+        )
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 std::optional<Bus>
 GameState::findBusById(
     int busId
@@ -108,7 +156,10 @@ GameState::findPlatformById(
     for (const Platform& platform :
          platforms)
     {
-        if (platform.getId() == platformId)
+        if (
+            platform.getId()
+            == platformId
+        )
         {
             return platform;
         }
@@ -117,82 +168,193 @@ GameState::findPlatformById(
     return std::nullopt;
 }
 
+GameState GameState::processBoarding() const
+{
+    std::vector<Bus> updatedBuses =
+        buses;
+
+    std::vector<Platform> updatedPlatforms =
+        platforms;
+
+    PassengerQueue updatedQueue =
+        passengerQueue;
+
+    bool changed = true;
+
+    while (changed)
+    {
+        changed = false;
+
+        for (Bus& bus : updatedBuses)
+        {
+            if (bus.isDeparted())
+            {
+                continue;
+            }
+
+            bool parked = false;
+
+            for (const Platform& platform :
+                 updatedPlatforms)
+            {
+                if (
+                    platform.getOccupyingBusId()
+                    == bus.getId()
+                )
+                {
+                    parked = true;
+                    break;
+                }
+            }
+
+            if (!parked)
+            {
+                continue;
+            }
+
+            int boarded =
+                updatedQueue
+                    .boardPassengersForBus(
+                        bus.getColor(),
+                        bus.freeSeats()
+                    );
+
+            if (boarded > 0)
+            {
+                bus =
+                    bus.withPassengersOnBoard(
+                        bus.getPassengersOnBoard()
+                        + boarded
+                    );
+
+                changed = true;
+            }
+        }
+    }
+
+    for (Bus& bus : updatedBuses)
+    {
+        if (
+            bus.getPassengersOnBoard()
+            >= bus.getCapacity()
+        )
+        {
+            bus =
+                bus.withDeparted(
+                    true
+                );
+
+            for (Platform& platform :
+                 updatedPlatforms)
+            {
+                if (
+                    platform.getOccupyingBusId()
+                    == bus.getId()
+                )
+                {
+                    platform =
+                        platform.withOccupyingBus(
+                            -1
+                        );
+                }
+            }
+        }
+    }
+
+    return GameState(
+        board,
+        updatedBuses,
+        updatedPlatforms,
+        updatedQueue,
+        moveCount,
+        undoCount,
+        moveHistory,
+        undoHistory
+    );
+}
+
 GameState GameState::applyMove(
     const Move& move
 ) const
 {
+    std::vector<GameState> newUndoHistory =
+        undoHistory;
+
+    newUndoHistory.push_back(
+        *this
+    );
+
     std::vector<Bus> updatedBuses =
         buses;
 
+    std::vector<Platform> updatedPlatforms =
+        platforms;
+
     for (Bus& bus : updatedBuses)
     {
-        if (bus.getId() == move.getBusId())
+        if (
+            bus.getId()
+            == move.getBusId()
+        )
         {
             bus =
-                bus.withDeparted(true);
-
-            break;
+                bus.withPosition(
+                    move.getToPosition()
+                );
         }
     }
 
-    std::vector<Move> updatedHistory =
+    for (Platform& platform :
+         updatedPlatforms)
+    {
+        if (
+            platform.getPosition()
+            ==
+            move.getToPosition()
+        )
+        {
+            platform =
+                platform.withOccupyingBus(
+                    move.getBusId()
+                );
+        }
+    }
+
+    std::vector<Move> history =
         moveHistory;
 
-    updatedHistory.push_back(
+    history.push_back(
         move
     );
 
-    return GameState(
+    GameState next(
         board,
         updatedBuses,
-        platforms,
+        updatedPlatforms,
+        passengerQueue,
         moveCount + 1,
         undoCount,
-        updatedHistory
+        history,
+        newUndoHistory
     );
+
+    return next.processBoarding();
 }
 
 GameState GameState::applyUndo() const
 {
-    if (moveHistory.empty())
+    if (
+        undoHistory.empty()
+    )
     {
         return *this;
     }
 
-    Move lastMove =
-        moveHistory.back();
+    GameState previous =
+        undoHistory.back();
 
-    std::vector<Bus> updatedBuses =
-        buses;
+    previous.undoCount =
+        undoCount + 1;
 
-    for (Bus& bus : updatedBuses)
-    {
-        if (bus.getId() ==
-            lastMove.getBusId())
-        {
-            bus =
-                bus.withDeparted(false)
-                   .withPosition(
-                        lastMove.getFromPosition()
-                   );
-
-            break;
-        }
-    }
-
-    std::vector<Move> updatedHistory =
-        moveHistory;
-
-    updatedHistory.pop_back();
-
-    return GameState(
-        board,
-        updatedBuses,
-        platforms,
-        moveCount > 0
-            ? moveCount - 1
-            : 0,
-        undoCount + 1,
-        updatedHistory
-    );
+    return previous;
 }

@@ -5,18 +5,20 @@
 
 #include "../engine/GameState.h"
 
-namespace MoveValidator {
-
+namespace MoveValidator
+{
     bool isPlatformCompatible(
         const Platform& platform
     );
 
-    std::optional<Position> getValidMoveDestination(
+    std::optional<Position>
+    getValidMoveDestination(
         const GameState& state,
         int busId
     );
 
-    std::vector<int> getMovableBuses(
+    std::vector<int>
+    getMovableBuses(
         const GameState& state
     );
 

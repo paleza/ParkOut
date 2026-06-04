@@ -6,10 +6,12 @@
 #include "Board.h"
 #include "Bus.h"
 #include "Platform.h"
+#include "PassengerQueue.h"
 
 class GameState;
 
-struct LevelInfo {
+struct LevelInfo
+{
     int id;
 
     std::string name;
@@ -19,8 +21,10 @@ struct LevelInfo {
     int minMoves;
 };
 
-class Level {
+class Level
+{
 private:
+
     LevelInfo info;
 
     Board board;
@@ -29,12 +33,16 @@ private:
 
     std::vector<Platform> platforms;
 
+    PassengerQueue passengerQueue;
+
 public:
+
     Level(
         const LevelInfo& info,
         const Board& board,
         const std::vector<Bus>& buses,
-        const std::vector<Platform>& platforms
+        const std::vector<Platform>& platforms,
+        const PassengerQueue& passengerQueue = PassengerQueue()
     );
 
     const LevelInfo& getInfo() const;
@@ -44,6 +52,9 @@ public:
     const std::vector<Bus>& getBuses() const;
 
     const std::vector<Platform>& getPlatforms() const;
+
+    const PassengerQueue&
+    getPassengerQueue() const;
 
     GameState createInitialState() const;
 };

@@ -1,14 +1,12 @@
 #pragma once
 
-#include <vector>
-
 #include "Position.h"
 #include "Direction.h"
-#include "Passenger.h"
-#include "BusColor.h"
 
-class Platform {
+class Platform
+{
 private:
+
     int id;
 
     Position position;
@@ -17,14 +15,16 @@ private:
 
     bool occupied;
 
-    std::vector<Passenger> waitingPassengers;
+    int occupyingBusId;
 
 public:
+
     Platform(
         int id,
         Position position,
         Direction facing,
-        bool occupied = false
+        bool occupied = false,
+        int occupyingBusId = -1
     );
 
     int getId() const;
@@ -35,30 +35,13 @@ public:
 
     bool isOccupied() const;
 
-    const std::vector<Passenger>& getWaitingPassengers() const;
-
-    void addPassenger(
-        const Passenger& passenger
-    );
-
-    std::vector<Passenger> getPassengersOfColor(
-        BusColor color
-    ) const;
-
-    int countPassengersOfColor(
-        BusColor color
-    ) const;
-
-    int countPassengers() const;
-
-    bool hasPassengers() const;
-
-    int removePassengersOfColor(
-        BusColor color,
-        int amount
-    );
+    int getOccupyingBusId() const;
 
     Platform withOccupied(
         bool occupied
+    ) const;
+
+    Platform withOccupyingBus(
+        int busId
     ) const;
 };

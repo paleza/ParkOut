@@ -29,6 +29,8 @@ add_executable(ParkOut
         src/logic/DifficultyAnalyzer.cpp
 
         src/controller/GameController.cpp
+        src/engine/PassengerQueue.cpp
+        src/engine/PassengerQueue.h
 )
 
 target_include_directories(ParkOut PRIVATE
@@ -45,10 +47,7 @@ target_include_directories(ParkOut PRIVATE
 add_executable(ParkOutTests
 
         src/tests/TestRunner.cpp
-        src/tests/MoveValidatorTests.cpp
-        src/tests/GameStateTests.cpp
-        src/tests/ScoreCalculatorTests.cpp
-
+        src/controller/GameController.cpp
         src/engine/Board.cpp
         src/engine/Bus.cpp
         src/engine/Platform.cpp
@@ -59,14 +58,19 @@ add_executable(ParkOutTests
         src/engine/GameState.cpp
         src/engine/BusColor.cpp
         src/engine/DirectionUtils.cpp
-
+        src/engine/PassengerQueue.cpp
         src/logic/MoveValidator.cpp
         src/logic/ScoreCalculator.cpp
         src/logic/DifficultyAnalyzer.cpp
-        src/tests/BusTests.cpp
-        src/tests/CollisionTests.cpp
-        src/tests/MoveValidatorBlockedTests.cpp
-        src/tests/PlatformTests.cpp
+        src/tests/GameplayTest01.cpp
+        src/tests/GameplayTest02.cpp
+        src/tests/GameplayTest03.cpp
+        src/tests/GameplayTest04.cpp
+        src/tests/GameplayTest05.cpp
+        src/tests/GameplayTest06.cpp
+        src/tests/GameplayTest07.cpp
+        src/tests/GameplayTest08.cpp
+        src/tests/GameplayTest09.cpp
 )
 
 target_include_directories(ParkOutTests PRIVATE
