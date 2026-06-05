@@ -32,6 +32,9 @@ public:
     Q_INVOKABLE int busSize(int index) const;
     Q_INVOKABLE int busId(int index) const;
     Q_INVOKABLE QString busColor(int index) const;
+    Q_INVOKABLE int platformCount() const;
+    Q_INVOKABLE int platformRow(int index) const;
+    Q_INVOKABLE int platformCol(int index) const;
 
 signals:
 

@@ -188,3 +188,32 @@ void GameBridge::loadLevel(int levelNumber)
 
     qDebug() << "LOADED LEVEL:" << levelNumber;
 }
+int GameBridge::platformCount() const
+{
+    if (!controller)
+        return 0;
+
+    return static_cast<int>(
+        controller->getState()
+            .getPlatforms()
+            .size()
+        );
+}
+
+int GameBridge::platformRow(int index) const
+{
+    return controller
+        ->getState()
+        .getPlatforms()[index]
+        .getPosition()
+        .row;
+}
+
+int GameBridge::platformCol(int index) const
+{
+    return controller
+        ->getState()
+        .getPlatforms()[index]
+        .getPosition()
+        .col;
+}
