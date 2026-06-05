@@ -1,6 +1,7 @@
 #include "LevelLoader.h"
 
 #include <QFile>
+#include <QDebug>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -22,9 +23,12 @@ LevelLoader::loadLevel(
     if (
         !file.open(
             QIODevice::ReadOnly
+            )
         )
-    )
     {
+        qDebug() << "FAILED TO OPEN:"
+                 << QString::fromStdString(path);
+
         return std::nullopt;
     }
 

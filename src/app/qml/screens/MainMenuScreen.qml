@@ -34,14 +34,11 @@ Page {
     }
 
     Rectangle {
-        width: 220
-        height: 100
 
-        anchors {
-            horizontalCenter: parent.horizontalCenter
-            verticalCenter: parent.verticalCenter
-            verticalCenterOffset: -70
-        }
+        width: 240
+        height: 110
+
+        anchors.centerIn: parent
 
         radius: 18
 
@@ -51,59 +48,7 @@ Page {
         border.width: 1
 
         Button {
-            anchors.fill: parent
 
-            flat: true
-
-            onClicked: stackView.push(
-                "GameScreen.qml",
-                { "stackView": stackView }
-            )
-
-            contentItem: Column {
-
-                anchors.centerIn: parent
-
-                spacing: 5
-
-                Label {
-                    text: "▶"
-                    color: "#348CFF"
-                    font.pixelSize: 42
-                    horizontalAlignment: Text.AlignHCenter
-                    width: parent.width
-                }
-
-                Label {
-                    text: "PLAY"
-                    color: "#194D9A"
-                    font.pixelSize: 24
-                    font.bold: true
-                    horizontalAlignment: Text.AlignHCenter
-                    width: parent.width
-                }
-            }
-        }
-    }
-
-    Rectangle {
-        width: 220
-        height: 100
-
-        anchors {
-            horizontalCenter: parent.horizontalCenter
-            top: parent.verticalCenter
-            topMargin: 55
-        }
-
-        radius: 18
-
-        color: "#FFFFFF"
-
-        border.color: "#E6E6E6"
-        border.width: 1
-
-        Button {
             anchors.fill: parent
 
             flat: true
@@ -120,17 +65,17 @@ Page {
                 spacing: 5
 
                 Label {
-                    text: "☰"
+                    text: "▶"
                     color: "#348CFF"
-                    font.pixelSize: 36
+                    font.pixelSize: 46
                     horizontalAlignment: Text.AlignHCenter
                     width: parent.width
                 }
 
                 Label {
-                    text: "LEVELS"
+                    text: "PLAY"
                     color: "#194D9A"
-                    font.pixelSize: 24
+                    font.pixelSize: 28
                     font.bold: true
                     horizontalAlignment: Text.AlignHCenter
                     width: parent.width

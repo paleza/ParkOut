@@ -2,10 +2,13 @@ cmake_minimum_required(VERSION 3.21)
 
 project(ParkOut)
 
+set(CMAKE_AUTOMOC ON)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(CMAKE_PREFIX_PATH "/Users/thiagorodrigues/Qt/6.11.1/macos")
+set(CMAKE_PREFIX_PATH "/Users/thiagorodrigues/Qt3/6.11.1/macos")
+set(Qt6_DIR "/Users/thiagorodrigues/Qt3/6.11.1/macos/lib/cmake/Qt6")
 
 find_package(Qt6 REQUIRED COMPONENTS
     Core
@@ -32,14 +35,18 @@ add_executable(ParkOut
         src/engine/GameState.cpp
         src/engine/BusColor.cpp
         src/engine/DirectionUtils.cpp
+        src/engine/PassengerQueue.cpp
 
         src/logic/MoveValidator.cpp
         src/logic/ScoreCalculator.cpp
         src/logic/DifficultyAnalyzer.cpp
 
         src/controller/GameController.cpp
-        src/engine/PassengerQueue.cpp
-        src/engine/PassengerQueue.h
+
+        src/persistence/LevelLoader.cpp
+
+        src/app/GameBridge.h
+        src/app/GameBridge.cpp
 )
 
 target_include_directories(ParkOut PRIVATE
@@ -47,6 +54,8 @@ target_include_directories(ParkOut PRIVATE
         src/engine
         src/logic
         src/controller
+        src/persistence
+        src/app
 )
 
 target_link_libraries(ParkOut PRIVATE
@@ -63,7 +72,9 @@ target_link_libraries(ParkOut PRIVATE
 add_executable(ParkOutTests
 
         src/tests/TestRunner.cpp
+
         src/controller/GameController.cpp
+
         src/engine/Board.cpp
         src/engine/Bus.cpp
         src/engine/Platform.cpp
@@ -75,9 +86,11 @@ add_executable(ParkOutTests
         src/engine/BusColor.cpp
         src/engine/DirectionUtils.cpp
         src/engine/PassengerQueue.cpp
+
         src/logic/MoveValidator.cpp
         src/logic/ScoreCalculator.cpp
         src/logic/DifficultyAnalyzer.cpp
+
         src/tests/GameplayTest01.cpp
         src/tests/GameplayTest02.cpp
         src/tests/GameplayTest03.cpp
@@ -93,4 +106,6 @@ target_include_directories(ParkOutTests PRIVATE
         src
         src/engine
         src/logic
+        src/controller
+        src/persistence
 )
