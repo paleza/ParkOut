@@ -52,10 +52,19 @@ Item {
 
             radius: 10
 
-            color: "#FFE082"
+            property var platformColors: [
+                "#EF5350",
+                "#42A5F5",
+                "#66BB6A",
+                "#FDD835"
+            ]
+
+            color: platformColors[
+                platformIndex % platformColors.length
+            ]
 
             border.width: 2
-            border.color: "#F9A825"
+            border.color: "#202020"
 
             Rectangle {
 
@@ -68,7 +77,7 @@ Item {
 
                 radius: 2
 
-                color: "#F9A825"
+                color: "#FFFFFF"
             }
 
             Rectangle {
@@ -101,6 +110,10 @@ Item {
         Rectangle {
 
             property int busIndex: index
+
+            property bool departed: false
+
+            visible: !departed
 
             x: gameBridge.busCol(busIndex) * 60
             y: gameBridge.busRow(busIndex) * 60
@@ -223,6 +236,11 @@ Item {
 
                 onClicked: {
 
+                    var wrongBus =
+                        gameBridge.busColor(busIndex)
+                        !==
+                        gameBridge.firstPassengerColor()
+
                     gameBridge.moveBus(
                         gameBridge.busId(busIndex)
                     )
@@ -232,6 +250,27 @@ Item {
 
                     parent.y =
                         gameBridge.busRow(busIndex) * 60
+
+                    departTimer.start()
+
+                    if (wrongBus)
+                    {
+                        console.log("YOU LOSE")
+                    }
+                }
+
+            }
+
+            Timer {
+
+                id: departTimer
+
+                interval: 600
+                repeat: false
+
+                onTriggered: {
+
+                    departed = true
                 }
             }
         }

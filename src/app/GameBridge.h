@@ -12,6 +12,7 @@ class GameBridge : public QObject
     Q_PROPERTY(int boardRows READ boardRows NOTIFY stateChanged)
     Q_PROPERTY(int boardCols READ boardCols NOTIFY stateChanged)
     Q_PROPERTY(int moveCount READ moveCount NOTIFY stateChanged)
+    Q_PROPERTY(int passengerCount READ passengerCount NOTIFY stateChanged)
 
 public:
 
@@ -35,6 +36,11 @@ public:
     Q_INVOKABLE int platformCount() const;
     Q_INVOKABLE int platformRow(int index) const;
     Q_INVOKABLE int platformCol(int index) const;
+    Q_INVOKABLE int passengerCount() const;
+    Q_INVOKABLE QString passengerColor(int index) const;
+    Q_INVOKABLE bool isVictory() const;
+    Q_INVOKABLE bool busDeparted(int index) const;
+    Q_INVOKABLE QString firstPassengerColor() const;
 
 signals:
 

@@ -84,6 +84,21 @@ bool GameBridge::moveBus(int busId)
     bool result =
         controller->moveBus(busId);
 
+    qDebug()
+        << "PASSENGERS LEFT ="
+        << controller
+               ->getState()
+               .getPassengerQueue()
+               .countPassengers();
+
+    qDebug()
+        << "MOVE RESULT ="
+        << result;
+
+    qDebug()
+        << "VICTORY ="
+        << controller->isVictory();
+
     emit stateChanged();
 
     return result;
@@ -216,4 +231,92 @@ int GameBridge::platformCol(int index) const
         .getPlatforms()[index]
         .getPosition()
         .col;
+}
+int GameBridge::passengerCount() const
+{
+    if (!controller)
+        return 0;
+
+    return static_cast<int>(
+        controller
+            ->getState()
+            .getPassengerQueue()
+            .getPassengers()
+            .size()
+        );
+}
+
+QString GameBridge::passengerColor(int index) const
+{
+    auto color =
+        controller
+            ->getState()
+            .getPassengerQueue()
+            .getPassengers()[index]
+            .getColor();
+
+    switch (color)
+    {
+    case BusColor::Red:
+        return "#EF5350";
+
+    case BusColor::Blue:
+        return "#42A5F5";
+
+    case BusColor::Green:
+        return "#66BB6A";
+
+    case BusColor::Yellow:
+        return "#FDD835";
+    }
+
+    return "#CCCCCC";
+}
+bool GameBridge::isVictory() const
+{
+    if (!controller)
+        return false;
+
+    return controller->isVictory();
+}
+bool GameBridge::busDeparted(int index) const
+{
+    if (!controller)
+        return false;
+
+    return controller
+        ->getState()
+        .getBuses()[index]
+        .isDeparted();
+}
+QString GameBridge::firstPassengerColor() const
+{
+    if (!controller)
+        return "";
+
+    const auto& passengers =
+        controller
+            ->getState()
+            .getPassengerQueue()
+            .getPassengers();
+
+    if (passengers.empty())
+        return "";
+
+    switch (passengers.front().getColor())
+    {
+    case BusColor::Red:
+        return "#EF5350";
+
+    case BusColor::Blue:
+        return "#42A5F5";
+
+    case BusColor::Green:
+        return "#66BB6A";
+
+    case BusColor::Yellow:
+        return "#FDD835";
+    }
+
+    return "";
 }

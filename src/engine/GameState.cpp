@@ -187,6 +187,16 @@ GameState GameState::processBoarding() const
 
         for (Bus& bus : updatedBuses)
         {
+            if (
+                updatedQueue.hasPassengers()
+                &&
+                updatedQueue.getPassengers().front().getColor()
+                    != bus.getColor()
+                )
+            {
+                continue;
+            }
+
             if (bus.isDeparted())
             {
                 continue;
@@ -200,7 +210,7 @@ GameState GameState::processBoarding() const
                 if (
                     platform.getOccupyingBusId()
                     == bus.getId()
-                )
+                    )
                 {
                     parked = true;
                     break;
@@ -217,7 +227,7 @@ GameState GameState::processBoarding() const
                     .boardPassengersForBus(
                         bus.getColor(),
                         bus.freeSeats()
-                    );
+                        );
 
             if (boarded > 0)
             {
@@ -225,7 +235,7 @@ GameState GameState::processBoarding() const
                     bus.withPassengersOnBoard(
                         bus.getPassengersOnBoard()
                         + boarded
-                    );
+                        );
 
                 changed = true;
             }
