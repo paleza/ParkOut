@@ -1,111 +1,68 @@
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.16)
 
-project(ParkOut)
-
-set(CMAKE_AUTOMOC ON)
+project(CarJamQt6 VERSION 2.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-set(CMAKE_PREFIX_PATH "/Users/thiagorodrigues/Qt3/6.11.1/macos")
-set(Qt6_DIR "/Users/thiagorodrigues/Qt3/6.11.1/macos/lib/cmake/Qt6")
+set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS
-    Core
-    Gui
-    Qml
-    Quick
+        Core
+        Gui
+        Quick
+        Qml
+        QuickControls2
+        Concurrent
 )
 
-# =========================
-# MOTOR DO JOGO
-# =========================
+get_filename_component(QT_INSTALL_PREFIX "${Qt6_DIR}/../../.." ABSOLUTE)
 
-add_executable(ParkOut
-
-        src/app/main.cpp
-
-        src/engine/Board.cpp
-        src/engine/Bus.cpp
-        src/engine/Platform.cpp
-        src/engine/Level.cpp
-        src/engine/Passenger.cpp
-        src/engine/Move.cpp
-        src/engine/Direction.cpp
-        src/engine/GameState.cpp
-        src/engine/BusColor.cpp
-        src/engine/DirectionUtils.cpp
-        src/engine/PassengerQueue.cpp
-
-        src/logic/MoveValidator.cpp
-        src/logic/ScoreCalculator.cpp
-        src/logic/DifficultyAnalyzer.cpp
-
-        src/controller/GameController.cpp
-
-        src/persistence/LevelLoader.cpp
-
-        src/app/GameBridge.h
-        src/app/GameBridge.cpp
+qt_add_executable(CarJamQt6
+    src/main.cpp
+    src/Board.cpp
+    src/Board.h
+    src/Bus.cpp
+    src/Bus.h
+    src/Passenger.cpp
+    src/Passenger.h
+    src/Platform.cpp
+    src/Platform.h
+    src/Level.cpp
+    src/Level.h
+    src/GameState.cpp
+    src/GameState.h
+    src/GameController.cpp
+    src/GameController.h
+    src/Persistence.cpp
+    src/Persistence.h
+    src/Validation.cpp
+    src/Validation.h
 )
 
-target_include_directories(ParkOut PRIVATE
-        src
-        src/engine
-        src/logic
-        src/controller
-        src/persistence
-        src/app
+qt_add_qml_module(CarJamQt6
+    URI CarJam
+    VERSION 1.0
+    QML_FILES
+        qml/Main.qml
 )
 
-target_link_libraries(ParkOut PRIVATE
+target_link_libraries(CarJamQt6
+        PRIVATE
         Qt6::Core
         Qt6::Gui
-        Qt6::Qml
         Qt6::Quick
+        Qt6::Qml
+        Qt6::QuickControls2
+        Qt6::Concurrent
 )
 
-# =========================
-# TESTES
-# =========================
-
-add_executable(ParkOutTests
-
-        src/tests/TestRunner.cpp
-
-        src/controller/GameController.cpp
-
-        src/engine/Board.cpp
-        src/engine/Bus.cpp
-        src/engine/Platform.cpp
-        src/engine/Level.cpp
-        src/engine/Passenger.cpp
-        src/engine/Move.cpp
-        src/engine/Direction.cpp
-        src/engine/GameState.cpp
-        src/engine/BusColor.cpp
-        src/engine/DirectionUtils.cpp
-        src/engine/PassengerQueue.cpp
-
-        src/logic/MoveValidator.cpp
-        src/logic/ScoreCalculator.cpp
-        src/logic/DifficultyAnalyzer.cpp
-
-        src/tests/GameplayTest01.cpp
-        src/tests/GameplayTest02.cpp
-        src/tests/GameplayTest03.cpp
-        src/tests/GameplayTest04.cpp
-        src/tests/GameplayTest05.cpp
-        src/tests/GameplayTest06.cpp
-        src/tests/GameplayTest07.cpp
-        src/tests/GameplayTest08.cpp
-        src/tests/GameplayTest09.cpp
+target_compile_definitions(CarJamQt6
+        PRIVATE
+        QML_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/qml"
+        QT_QML_IMPORT_DIR="${QT_INSTALL_PREFIX}/qml"
 )
 
-target_include_directories(ParkOutTests PRIVATE
-        src
-        src/engine
-        src/logic
-        src/controller
-        src/persistence
+set_target_properties(CarJamQt6 PROPERTIES
+    WIN32_EXECUTABLE TRUE
+    MACOSX_BUNDLE TRUE
 )
